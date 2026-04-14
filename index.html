@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>跳转中...</title>
+</head>
+<body>
+    <script>
+        (function() {
+            // 获取 URL 参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const customerId = urlParams.get('id');
+            const customerName = urlParams.get('name') || "";
+
+            // 你的 Microsoft Forms 匿名问卷链接
+            const formsUrl = "https://forms.office.com/Pages/ResponsePage.aspx?id=j6jkuE23QU613SEhQF8_M-NwhYGGDedFhpR7dr6OwnVUMTJYSVVRVkFTVjlXWDNSV1ZSRVI4S0ZCTi4u";
+
+            // 你的 Google Apps Script Web App URL（保持不变）
+            const scriptUrl = "https://script.google.com/macros/s/AKfycby5OLALV3i5zx5gMe7SJyQx-QtcZRQEuzFg3S2mK9plNHgklyIs6ycrv6xvkxd4Q6xI/exec";
+
+            // 如果有 ID，使用 sendBeacon 在后台发送数据（不阻塞跳转）
+            if (customerId) {
+                // 构造要发送的数据（URL 编码格式）
+                const formData = new URLSearchParams();
+                formData.append('id', customerId);
+                if (customerName) {
+                    formData.append('name', customerName);
+                }
+
+                // sendBeacon 发送 POST 请求，浏览器保证在页面卸载前发出
+                navigator.sendBeacon(scriptUrl, formData);
+            }
+
+            // 立即跳转到问卷（无任何等待）
+            window.location.href = formsUrl;
+        })();
+    </script>
+</body>
+</html>
